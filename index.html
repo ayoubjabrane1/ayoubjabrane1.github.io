@@ -1,707 +1,876 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayoub Jabrane - Developer Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-        
-        /* Header Styles */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #2563eb;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .logo i {
-            font-size: 1.8rem;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #2563eb;
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
-        
-        .mobile-menu span {
-            width: 25px;
-            height: 3px;
-            background: #333;
-            margin: 3px 0;
-            transition: 0.3s;
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff08" points="0,0 1000,300 1000,1000 0,700"/></svg>');
-            background-size: cover;
-        }
-        
-        .hero-content {
-            max-width: 800px;
-            padding: 2rem;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease 0.3s forwards;
-        }
-        
-        .hero .description {
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease 0.6s forwards;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            opacity: 0;
-            animation: fadeInUp 1s ease 0.9s forwards;
-        }
-        
-        .cta-button:hover {
-            background: white;
-            color: #2563eb;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        
-        .social-links {
-            margin-top: 3rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            opacity: 0;
-            animation: fadeInUp 1s ease 1.2s forwards;
-        }
-        
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        
-        .social-links a:hover {
-            transform: translateY(-5px);
-            color: #fbbf24;
-        }
-        
-        /* Section Styles */
-        .section {
-            padding: 5rem 0;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(45deg, #2563eb, #7c3aed);
-            border-radius: 2px;
-        }
-        
-        /* Services Section */
-        .services {
-            background: #f8fafc;
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .service-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-        }
-        
-        .service-icon {
-            font-size: 3rem;
-            color: #2563eb;
-            margin-bottom: 1.5rem;
-        }
-        
-        .service-card h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: #1f2937;
-        }
-        
-        .service-card p {
-            color: #6b7280;
-            line-height: 1.6;
-        }
-        
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-        }
-        
-        .project-image {
-            height: 200px;
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: white;
-        }
-        
-        .project-content {
-            padding: 1.5rem;
-        }
-        
-        .project-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
-        }
-        
-        .project-description {
-            color: #6b7280;
-            margin-bottom: 1rem;
-        }
-        
-        .project-link {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .project-link:hover {
-            color: #1d4ed8;
-        }
-        
-        /* Contact Section */
-        .contact {
-            background: #f8fafc;
-        }
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .contact-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .contact-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .contact-icon {
-            font-size: 2.5rem;
-            color: #2563eb;
-            margin-bottom: 1rem;
-        }
-        
-        .contact-card h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
-        }
-        
-        .contact-card p {
-            color: #6b7280;
-        }
-        
-        /* Footer */
-        footer {
-            background: #1f2937;
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
-        
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        
-        .footer-social {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .footer-social a {
-            color: white;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-        
-        .footer-social a:hover {
-            color: #2563eb;
-        }
-        
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .header-container {
-                padding: 0 1rem; /* Adjust header padding for smaller screens */
-            }
-
-            .nav-links {
-                display: none; /* Hide by default on mobile */
-                flex-direction: column; /* Stack links vertically */
-                position: absolute; /* Position over content */
-                top: 60px; /* Below header (adjust if header height changes) */
-                left: 0;
-                width: 100%;
-                background: rgba(255, 255, 255, 0.98); /* Background for the mobile menu */
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-                padding: 1rem 0;
-                z-index: 999;
-                transition: transform 0.3s ease-out, opacity 0.3s ease-out;
-                transform: translateY(-100%); /* Start off-screen */
-                opacity: 0;
-            }
-
-            .nav-links.active {
-                display: flex; /* Show when active */
-                transform: translateY(0); /* Slide into view */
-                opacity: 1;
-            }
-
-            .nav-links li {
-                width: 100%;
-                text-align: center;
-                border-bottom: 1px solid #eee; /* Separator for links */
-            }
-
-            .nav-links li:last-child {
-                border-bottom: none; /* No border for the last item */
-            }
-
-            .nav-links a {
-                padding: 0.8rem 0;
-                display: block; /* Make the whole area clickable */
-                width: 100%;
-                color: #333; /* Ensure readability */
-            }
-            
-            .mobile-menu {
-                display: flex;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .services-grid,
-            .projects-grid,
-            .contact-grid { /* Added contact-grid to responsive single column */
-                grid-template-columns: 1fr;
-            }
-            
-            .footer-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .hero .subtitle {
-                font-size: 1rem;
-            }
-            
-            .container {
-                padding: 0 1rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>Ayoub Jabrane — Portfolio d'Ingénierie Électrique &amp; Énergies Renouvelables</title>
+  <meta name="description" content="Portfolio d'ingénierie d'Ayoub Jabrane : Stages industriels & R&D (OCP Group, Green Energy Park), Micro-réseaux, Smart Meter SCADA, Éolien PMSG/ANN, Électronique de puissance PCB, Robotique ABB et Automatismes Siemens STEP 7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-            <a href="#" class="logo">
-                <i class="fas fa-code"></i>
-                Ayoub Jabrane
-            </a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="mobile-menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Hero Section -->
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AJ</span>
+        <span>Ayoub Jabrane</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#projects" data-i18n="nav_projects">Réalisations</a>
+        <a href="#skills" data-i18n="nav_skills">Compétences</a>
+        <a href="#journey" data-i18n="nav_journey">Parcours</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Changer la langue">
+          <span id="langFR" class="active-lang">FR</span> / <span id="langEN">EN</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer le thème" title="Mode Clair / Sombre">☀</button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>Hello, I'm Ayoub</h1>
-            <p class="subtitle">Passionate Programming Student</p>
-            <p class="description">I'm on an exciting journey learning programming and building amazing digital experiences. Welcome to my portfolio where I showcase my progress and projects.</p>
-            <a href="#projects" class="cta-button">View My Work</a>
-            <div class="social-links">
-                <a href="https://www.facebook.com/aoub.sp/" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/ronaldi_jibrano/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.youtube.com/channel/UCC9RbykswHDvAIqX1PeMZHQ" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="https://twitter.com/AyoubJabrane5" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-discord"></i></a>
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="availability-dot"></span>
+            <span data-i18n="hero_badge">Disponible Février 2027 · Stage de Fin d'Études (PFE · 4 à 6 mois)</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Ingénierie Électrique &amp;</span><br />
+            <span class="accent" data-i18n="hero_title_2">Énergies Renouvelables</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Élève-ingénieur en Génie Électrique et Énergies Renouvelables à l'ENSET Mohammedia. Solide formation en réseaux électriques HT/MT/BT, coordination des protections (ETAP), solaire PV, micro-réseaux hybrides, électronique de puissance (PCB KiCad), robotique ABB et automatismes industriels Siemens.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Explorer mes 10 études de cas</a>
+            <a id="cvDownloadBtn" href="assets/CV_Ayoub_Jabrane_FR.pdf" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="cta_cv">Télécharger mon CV (PDF)</a>
+            <a href="#contact" class="btn btn-outline" data-i18n="cta_contact">Me contacter</a>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi-card">
+              <div class="kpi-value">4</div>
+              <div class="kpi-label" data-i18n="kpi_1">Stages industriels &amp; R&amp;D</div>
             </div>
+            <div class="kpi-card">
+              <div class="kpi-value">10</div>
+              <div class="kpi-label" data-i18n="kpi_2">Études de cas illustrées</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">18,4 %</div>
+              <div class="kpi-label" data-i18n="kpi_3">Rentabilité solution PFA</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">67,4 %</div>
+              <div class="kpi-label" data-i18n="kpi_4">Économie micro-réseau</div>
+            </div>
+          </div>
         </div>
+
+        <aside class="hero-profile">
+          <div class="portrait-ring">
+            <img src="assets/photo_ayoub.png" alt="Ayoub Jabrane" />
+          </div>
+          <h2>Ayoub Jabrane</h2>
+          <div class="role" data-i18n="card_role">Élève-Ingénieur · ENSET Mohammedia</div>
+          <div class="profile-meta">
+            <div><span data-i18n="meta_loc_k">Localisation</span><strong data-i18n="meta_loc_v">Casablanca / Benguerir</strong></div>
+            <div><span data-i18n="meta_mob_k">Mobilité</span><strong data-i18n="meta_mob_v">Maroc &amp; International</strong></div>
+            <div><span data-i18n="meta_lang_k">Langues</span><strong data-i18n="meta_lang_v">Arabe · Français B2 · Anglais B2</strong></div>
+            <div><span data-i18n="meta_lic_k">Permis</span><strong data-i18n="meta_lic_v">Permis B</strong></div>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="section services" id="services">
-        <div class="container">
-            <h2 class="section-title">My Skills</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-cuttlefish"></i>
-                    </div>
-                    <h3>C++ Programming</h3>
-                    <p>Learning one of the most powerful and versatile programming languages. C++ remains essential for system development, game programming, and performance-critical applications.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-html5"></i>
-                    </div>
-                    <h3>HTML Development</h3>
-                    <p>Mastering the foundation of web development. HTML is the backbone of every website, providing structure and semantic meaning to web content.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fab fa-css3-alt"></i>
-                    </div>
-                    <h3>CSS Styling</h3>
-                    <p>Creating beautiful and responsive user interfaces with modern CSS techniques, animations, and responsive design principles.</p>
-                </div>
-            </div>
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" data-i18n="proj_eyebrow">Études de cas &amp; Simulations réelles</div>
+            <h2 data-i18n="proj_title">Stages Industriels &amp; Projets d'Ingénierie</h2>
+            <p class="section-desc" data-i18n="proj_desc">
+              Présentation structurée distinguant mes réalisations en stage industriel / R&amp;D et mes projets académiques d'ingénierie — illustrés exclusivement par des simulations, schémas et rendus 3D publics sans donnée interne confidentielle.
+            </p>
+          </div>
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all" data-i18n="f_all">Tous (10)</button>
+            <button class="filter-btn" data-filter="stage" data-i18n="f_stage">Stages Industrie &amp; R&amp;D</button>
+            <button class="filter-btn" data-filter="academic" data-i18n="f_academic">Projets Académiques</button>
+            <button class="filter-btn" data-filter="energy" data-i18n="f_energy">Solaire, Éolien &amp; Smart Grid</button>
+            <button class="filter-btn" data-filter="grid" data-i18n="f_grid">Réseaux &amp; Protections</button>
+            <button class="filter-btn" data-filter="auto" data-i18n="f_auto">Automatisme, Robotique &amp; PCB</button>
+          </div>
         </div>
+
+        <!-- ========== PARTIE I : STAGES INDUSTRIELS & R&D ========== -->
+        <div class="part-divider" id="partStagesHead">
+          <div class="part-divider-left">
+            <span class="part-pill part-pill-stage" data-i18n="part1_pill">Partie I</span>
+            <h3 data-i18n="part1_title">Projets de Stage — Industrie &amp; R&amp;D</h3>
+          </div>
+          <span class="part-count" data-i18n="part1_count">OCP Group · Green Energy Park (IRESEN)</span>
+        </div>
+
+        <div class="projects-stack" id="stagesStack">
+
+          <!-- S1: PFA OCP SUBSTATION -->
+          <article class="case-card" data-group="stage" data-category="stage energy grid">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge badge-stage" data-i18n="s1_badge">Stage Ingénieur PFA · S1</span>
+                  <span class="badge badge-navy">OCP Group · Gantour</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="s1_title">Alimentation Solaire Autonome pour Poste Semi-Fixe HT/MT</h3>
+                <p class="case-summary" data-i18n="s1_sum">
+                  Audit énergétique de postes semi-fixes et conception d'une solution photovoltaïque autonome sécurisant l'alimentation des circuits critiques de contrôle-commande et de protection face aux aléas réseau.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="s1_b1">Analyse des profils de consommation électrique et modélisation des pertes en ligne sur site industriel.</li>
+                  <li data-i18n="s1_b2">Dimensionnement complet du générateur solaire autonome, de la conversion, du câblage et des protections.</li>
+                  <li data-i18n="s1_b3">Modélisation 3D des ombrages sous Blender, validation sous PVsyst (0 % de défaillance) et évaluation financière et carbone.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>72,9 %</strong><span data-i18n="s1_m1">Fraction solaire</span></div>
+                  <div class="metric-box"><strong>18,4 %</strong><span data-i18n="s1_m2">Taux de rentabilité</span></div>
+                  <div class="metric-box"><strong>0 %</strong><span data-i18n="s1_m3">Défaillance service</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">Blender 3D</span>
+                  <span class="tag">PVsyst</span>
+                  <span class="tag">Poste HT/MT</span>
+                  <span class="tag">Audit énergétique</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="pfa">
+              <div class="visual-stage">
+                <img src="assets/img_pfa_blender_3d.png" alt="Rendu 3D Blender du poste semi-fixe HT/MT et du champ solaire" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="s1_cap0">Rendu 3D Blender du poste semi-fixe HT/MT et du champ solaire autonome</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_pfa_blender_3d.png" data-cap-key="s1_cap0" data-i18n="s1_t0">Modèle 3D Blender</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_pfa_pvsyst_losses.png" data-cap-key="s1_cap1" data-i18n="s1_t1">Flux PVsyst</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- S2: GREEN ENERGY PARK 24.2 kWp -->
+          <article class="case-card" data-group="stage" data-category="stage energy">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge badge-stage" data-i18n="s2_badge">Stage de Fin d'Études DUT · S2</span>
+                  <span class="badge badge-navy">Green Energy Park (IRESEN)</span>
+                  <span class="case-year">2024</span>
+                </div>
+                <h3 data-i18n="s2_title">Dimensionnement d'une Centrale Photovoltaïque 24,2 kWc en Autoconsommation</h3>
+                <p class="case-summary" data-i18n="s2_sum">
+                  Immersion R&amp;D sur les technologies solaires photovoltaïques et thermodynamiques, suivie du dimensionnement complet et de la simulation PVsyst d'une installation en autoconsommation directe pour un laboratoire d'essai.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="s2_b1">Exploitation de données d'irradiation mesurées sur site et bilan énergétique des équipements du laboratoire.</li>
+                  <li data-i18n="s2_b2">Dimensionnement du champ solaire, compatibilité onduleur (tension, courant, puissance), câblage et protections DC/AC.</li>
+                  <li data-i18n="s2_b3">Validation de production sous PVsyst, analyse des pertes et étude de rentabilité financière et environnementale.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>24,2 kWc</strong><span data-i18n="s2_m1">Puissance installée</span></div>
+                  <div class="metric-box"><strong>2 ans</strong><span data-i18n="s2_m2">Temps de retour</span></div>
+                  <div class="metric-box"><strong>27 t/an</strong><span data-i18n="s2_m3">CO₂ évité</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">PVsyst</span>
+                  <span class="tag">Autoconsommation</span>
+                  <span class="tag">Radiométrie</span>
+                  <span class="tag">NF C 15-100</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="gep">
+              <div class="visual-stage">
+                <img src="assets/img_gep_pvsyst_prod.png" alt="Production mensuelle normalisée sous PVsyst" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="s2_cap0">Productions mensuelles normalisées et pertes simulées sous PVsyst</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_gep_pvsyst_prod.png" data-cap-key="s2_cap0" data-i18n="s2_t0">Production mensuelle</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_gep_pvsyst_losses.png" data-cap-key="s2_cap1" data-i18n="s2_t1">Diagramme des pertes</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ========== PARTIE II : PROJETS ACADÉMIQUES D'INGÉNIERIE ========== -->
+        <div class="part-divider" id="partAcademicHead">
+          <div class="part-divider-left">
+            <span class="part-pill part-pill-acad" data-i18n="part2_pill">Partie II</span>
+            <h3 data-i18n="part2_title">Projets Académiques d'Ingénierie</h3>
+          </div>
+          <span class="part-count" data-i18n="part2_count">ENSET Mohammedia · EST Essaouira (2024 – 2026)</span>
+        </div>
+
+        <div class="projects-stack" id="academicStack">
+
+          <!-- P1: PI MICROGRID -->
+          <article class="case-card" data-group="academic" data-category="academic energy grid">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p1_badge">Projet d'Innovation (PI) · P1</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p1_title">Micro-Réseau Urbain Communautaire Intelligent</h3>
+                <p class="case-summary" data-i18n="p1_sum">
+                  Conception complète d'un micro-réseau solaire collectif pour un quartier résidentiel : dimensionnement photovoltaïque, maquette 3D automatisée, étude technico-économique et simulateur de gestion énergétique sous Python intégrant véhicules électriques et échanges locaux.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p1_b1">Dimensionnement photovoltaïque raccordé, protections et modélisation 3D sous Blender / PVsyst.</li>
+                  <li data-i18n="p1_b2">Optimisation technico-économique et analyse des flux réseau sous HOMER Pro.</li>
+                  <li data-i18n="p1_b3">Développement d'un gestionnaire d'énergie modulaire sous Python pilotant la flexibilité des véhicules électriques et les échanges locaux.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>57,9 %</strong><span data-i18n="p1_m1">Autosuffisance</span></div>
+                  <div class="metric-box"><strong>67,4 %</strong><span data-i18n="p1_m2">Réduction facture</span></div>
+                  <div class="metric-box"><strong>77,4 %</strong><span data-i18n="p1_m3">Indice de performance</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">PVsyst</span>
+                  <span class="tag">HOMER Pro</span>
+                  <span class="tag">Blender 3D</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Micro-réseau</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="microgrid">
+              <div class="visual-stage">
+                <img src="assets/img_microgrid_blender_3d.png" alt="Maquette 3D Blender du micro-réseau solaire" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p1_cap0">Maquette 3D Blender de la centrale photovoltaïque du micro-réseau urbain</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_microgrid_blender_3d.png" data-cap-key="p1_cap0" data-i18n="p1_t0">Maquette 3D</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_microgrid_ems_balance.png" data-cap-key="p1_cap1" data-i18n="p1_t1">Bilan Python</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_microgrid_econ_impact.png" data-cap-key="p1_cap2" data-i18n="p1_t2">Impact Facture</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P2: HYBRID MULTI-SOURCE MICROGRID & EMS -->
+          <article class="case-card" data-group="academic" data-category="academic energy grid">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p2_badge">Projet Système Hybride · P2</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p2_title">Micro-Réseau Hybride Multi-Sources (PV + Éolien PMSG) &amp; Superviseur EMS</h3>
+                <p class="case-summary" data-i18n="p2_sum">
+                  Conception libre et simulation complète sous MATLAB/Simulink d'un micro-réseau hybride en cinq zones fonctionnelles combinant solaire photovoltaïque, éolien à génératrice PMSG, bus DC 400 V régulé, onduleur triphasé filtré 230/400 V et superviseur de gestion d'énergie EMS.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p2_b1">Chaînes renouvelables couplées : champ PV 5,1 kW (MPPT P&amp;O) et turbine éolienne PMSG 3,5 kW (redresseur + Boost MPPT) sur bus DC 400 V.</li>
+                  <li data-i18n="p2_b2">Conversion DC/AC et qualité d'onde : onduleur triphasé avec filtre LC, synchronisation PLL (écart −0,56°), THDV de 3,47 % (&lt; 5 % IEEE 519) et facteur de puissance 0,98.</li>
+                  <li data-i18n="p2_b3">Superviseur EMS multi-modes : régulation bidirectionnelle Buck-Boost, protection de la fenêtre SOC (20–80 %) et basculement synchronisé îloté / raccordé sans coupure (charge 4 kW).</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>8,6 kW</strong><span data-i18n="p2_m1">PV 5,1 + Éolien 3,5</span></div>
+                  <div class="metric-box"><strong>3,47 %</strong><span data-i18n="p2_m2">THDV (&lt; 5 % IEEE 519)</span></div>
+                  <div class="metric-box"><strong>0,98</strong><span data-i18n="p2_m3">Facteur de puissance</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">MATLAB/Simulink</span>
+                  <span class="tag">Simscape SPS</span>
+                  <span class="tag">PV + Éolien PMSG</span>
+                  <span class="tag">Superviseur EMS</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="hybrid_ems">
+              <div class="visual-stage">
+                <img src="assets/img_tp5_simulink_ems.png" alt="Architecture Simulink 5 zones du micro-réseau hybride et superviseur EMS" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p2_cap0">Architecture Simulink 5 zones du micro-réseau hybride (PV, Éolien PMSG, Bus DC 400 V, Onduleur AC, EMS)</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_tp5_simulink_ems.png" data-cap-key="p2_cap0" data-i18n="p2_t0">Modèle 5 Zones</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_tp5_bilan_puissances.png" data-cap-key="p2_cap1" data-i18n="p2_t1">Bilan Puissances</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_tp5_thd_pf.png" data-cap-key="p2_cap2" data-i18n="p2_t2">THD &amp; PF</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_tp5_organigramme_ems.png" data-cap-key="p2_cap3" data-i18n="p2_t3">Logique EMS</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_tp5_onduleur_filtre.png" data-cap-key="p2_cap4" data-i18n="p2_t4">Filtre LC 230 V</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P3: SMART METER DSP & REAL-TIME SCADA -->
+          <article class="case-card" data-group="academic" data-category="academic energy grid auto">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p3_badge">Projet Smart Grid &amp; SCADA · P3</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p3_title">Compteur Intelligent (Smart Meter DSP), Micro-Réseau Hybride &amp; SCADA Temps Réel</h3>
+                <p class="case-summary" data-i18n="p3_sum">
+                  Conception complète d'un micro-réseau hybride résidentiel 230 V / 50 Hz intégrant une métrologie Smart Meter 4 quadrants, un superviseur EMS par réseau de Petri (modes P0 à P5 et délestage sélectif), un modèle Simulink autonome et une plateforme SCADA temps réel 20 Hz (Python &amp; Web).
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p3_b1">Architecture 6 zones sous MATLAB/Simulink : réseau BT 230 V, onduleur Pont-H 4×IGBT, bus DC 400 V, champ PV 3 kWc (MPPT P&amp;O), stockage 48 V et charges dynamiques hiérarchisées (L1–L3).</li>
+                  <li data-i18n="p3_b2">Superviseur EMS Petri &amp; délestage : gestion des 6 modes opératoires (veille P0 sans perte, charge, export réseau −1 012 W, soutien pointe, îlotage blackout P5) validée sur 7 scénarios critiques.</li>
+                  <li data-i18n="p3_b3">Métrologie DSP &amp; SCADA temps réel 20 Hz : streaming bidirectionnel de 27 signaux entre Simulink, une application SCADA Python et un tableau de bord Web avec facturation dynamique ONEE (DH).</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>7 Scénarios</strong><span data-i18n="p3_m1">Nominal, Export, Blackout</span></div>
+                  <div class="metric-box"><strong>27 Flux</strong><span data-i18n="p3_m2">SCADA Temps Réel 20 Hz</span></div>
+                  <div class="metric-box"><strong>cos φ 0,98</strong><span data-i18n="p3_m3">Qualité AC 230 V / 50 Hz</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">MATLAB/Simulink</span>
+                  <span class="tag">Smart Meter DSP</span>
+                  <span class="tag">EMS Petri</span>
+                  <span class="tag">Python SCADA</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="smart_meter">
+              <div class="visual-stage">
+                <img src="assets/img_sm_architecture_6zones.png" alt="Architecture globale 6 zones du micro-réseau hybride Smart Meter et SCADA" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p3_cap0">Architecture globale 6 zones sous Simulink : Réseau BT, Onduleur IGBT, PV 3 kWc, EMS Petri, Smart Meter DSP et SCADA 20 Hz</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_sm_architecture_6zones.png" data-cap-key="p3_cap0" data-i18n="p3_t0">Architecture 6 Zones</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_sm_7scenarios_puissances.png" data-cap-key="p3_cap1" data-i18n="p3_t1">7 Scénarios</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_sm_qualite_v_i_pf.png" data-cap-key="p3_cap2" data-i18n="p3_t2">Qualité &amp; cos φ</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_sm_organigramme_ems.png" data-cap-key="p3_cap3" data-i18n="p3_t3">EMS Petri P0–P5</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_sm_4quadrants.png" data-cap-key="p3_cap4" data-i18n="p3_t4">Plan 4 Quadrants</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P4: WIND ENERGY PMSG & AI MPPT -->
+          <article class="case-card" data-group="academic" data-category="academic energy grid">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p4_badge">Conversion Éolienne PMSG · P4</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p4_title">Chaîne Éolienne PMSG : Commande Vectorielle FOC &amp; MPPT Intelligente (ANN)</h3>
+                <p class="case-summary" data-i18n="p4_sum">
+                  Modélisation complète sous MATLAB/Simulink d'une éolienne à génératrice synchrone à aimants permanents (PMSG), régulation vectorielle FOC-PI et étude comparative de trois générations de commande MPPT : Perturb &amp; Observe, Conductance Incrémentale et Réseau de Neurones Artificiels (ANN MLP) entraîné sous Python.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p4_b1">Modélisation physique : aérodynamique de la turbine (Cp max = 0,480, λopt = 8,10), PMSG dans le repère dq et onduleur MLI 5 kHz + filtre LC (THDV = 0,94 %, THDI = 3,53 %).</li>
+                  <li data-i18n="p4_b2">Commande vectorielle FOC &amp; MPPT P&amp;O : régulateur PI de vitesse analytique (0,105 s) et gain énergétique jusqu'à +32,2 % face à la vitesse fixe.</li>
+                  <li data-i18n="p4_b3">MPPT IncCond &amp; Réseau de Neurones ANN : MLP 2–10–8–1 sans capteur de vent (R² = 0,9995), rendement MPPT de 99,9 % sur rafales et −15 % sur les chocs de couple mécanique.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>99,9 %</strong><span data-i18n="p4_m1">Rendement MPPT ANN</span></div>
+                  <div class="metric-box"><strong>R² 0,9995</strong><span data-i18n="p4_m2">MLP sans capteur vent</span></div>
+                  <div class="metric-box"><strong>−15 %</strong><span data-i18n="p4_m3">Chocs couple mécanique</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">MATLAB/Simulink</span>
+                  <span class="tag">Éolien PMSG</span>
+                  <span class="tag">Commande FOC-PI</span>
+                  <span class="tag">MPPT ANN (Python)</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="wind_pmsg">
+              <div class="visual-stage">
+                <img src="assets/img_wind_simulink_ann.png" alt="Modèle Simulink complet de l'éolienne PMSG à commande MPPT ANN" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p4_cap0">Modèle Simulink autonome de la chaîne éolienne PMSG : Turbine, MPPT ANN sans capteur, commande FOC-PI et bilan temps réel</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_wind_simulink_ann.png" data-cap-key="p4_cap0" data-i18n="p4_t0">Modèle Simulink</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_wind_comparison_3mppt.png" data-cap-key="p4_cap1" data-i18n="p4_t1">Benchmark 3 MPPT</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_wind_turbine_cp_pm.png" data-cap-key="p4_cap2" data-i18n="p4_t2">Courbes Cp &amp; PMP</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_wind_ann_training.png" data-cap-key="p4_cap3" data-i18n="p4_t3">Entraînement ANN</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_wind_pmsg_validation.png" data-cap-key="p4_cap4" data-i18n="p4_t4">PMSG &amp; MLI</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P5: ABB ROBOTSTUDIO ASSEMBLY CELL -->
+          <article class="case-card" data-group="academic" data-category="academic auto">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p5_badge">Robotique Industrielle · P5</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p5_title">Poste de Montage Robotisé Industriel — ABB IRB 2600ID</h3>
+                <p class="case-summary" data-i18n="p5_sum">
+                  Conception, modélisation 3D et validation virtuelle complète sous ABB RobotStudio d'une cellule de montage automatisée autour d'un robot 6 axes ABB IRB 2600ID, de deux convoyeurs asservis, d'un bol vibrant et d'un Smart Component de simulation physique.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p5_b1">Modélisation 3D complète : robot ABB IRB 2600ID (portée 2,0 m, charge 8 kg), pince pneumatique MyTool, convoyeurs Conv1/Conv2, bol vibrant et composants A/B.</li>
+                  <li data-i18n="p5_b2">Logique de station &amp; Smart Component SC_Station : capteurs de présence PlaneSensor, 13 signaux E/S reliés à Controller1 et GRAFCET Partie Commande à 13 étapes.</li>
+                  <li data-i18n="p5_b3">Programmation RAPID structurée : calibration des points robtarget, mouvements MoveJ/MoveL, sous-routines de prise et sélection automatique entre montages M1 et M2.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>6 Axes</strong><span data-i18n="p5_m1">ABB IRB 2600ID (2 m)</span></div>
+                  <div class="metric-box"><strong>13 Étapes</strong><span data-i18n="p5_m2">GRAFCET &amp; E/S Station</span></div>
+                  <div class="metric-box"><strong>RAPID</strong><span data-i18n="p5_m3">Trajectoires &amp; Montages M1/M2</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">ABB RobotStudio</span>
+                  <span class="tag">Langage RAPID</span>
+                  <span class="tag">GRAFCET</span>
+                  <span class="tag">Smart Component</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="robotics">
+              <div class="visual-stage">
+                <img src="assets/img_robot_cell_3d.png" alt="Vue 3D de la cellule robotisée ABB IRB 2600ID et trajectoires" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p5_cap0">Cellule 3D ABB IRB 2600ID sous RobotStudio : robot 6 axes, convoyeurs asservis, bol vibrant et trajectoires programmées</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_robot_cell_3d.png" data-cap-key="p5_cap0" data-i18n="p5_t0">Cellule 3D ABB</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_robot_io_station.png" data-cap-key="p5_cap1" data-i18n="p5_t1">Signaux Controller1</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_robot_grafcet.png" data-cap-key="p5_cap2" data-i18n="p5_t2">GRAFCET PC</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_robot_smart_comp.png" data-cap-key="p5_cap3" data-i18n="p5_t3">Smart Component</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P6: FLUIDSIM + SIEMENS STEP 7 FILLING MACHINE -->
+          <article class="case-card" data-group="academic" data-category="academic auto">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p6_badge">Automatisme Industriel · P6</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2026</span>
+                </div>
+                <h3 data-i18n="p6_title">Machine Remplisseuse et Boucheuse Automatisée — Siemens STEP 7 &amp; FluidSIM</h3>
+                <p class="case-summary" data-i18n="p6_sum">
+                  Conception complète de la partie commande d'une ligne industrielle automatisée à 3 postes (transfert, remplissage, bouchage/vissage) autour d'un automate Siemens S7-300 (CPU 314C-2DP), validée par co-simulation en temps réel PLCSIM et FluidSIM.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p6_b1">Modélisation GEMMA et multi-GRAFCET : GRAFCET de sécurité, de conduite, de production normale (3 branches parallèles synchronisées) et de test manuel.</li>
+                  <li data-i18n="p6_b2">Programmation structurée SIMATIC STEP 7 : coordination par bloc OB1 et fonctions FC1 à FC5 en LADDER, gestion de 4 compteurs de suivi et modes AUTO/MAN.</li>
+                  <li data-i18n="p6_b3">Co-simulation FluidSIM + PLCSIM via EzOPC : 5 vérins double effet (A, B, C, E, G), moteur pneumatique F, électrovanne D et pupitre de commande 24 V câblé.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>S7-300</strong><span data-i18n="p6_m1">CPU 314C-2DP · STEP 7</span></div>
+                  <div class="metric-box"><strong>3 Postes</strong><span data-i18n="p6_m2">5 Vérins · Branches //</span></div>
+                  <div class="metric-box"><strong>PLCSIM</strong><span data-i18n="p6_m3">Co-simulation FluidSIM</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">SIMATIC STEP 7</span>
+                  <span class="tag">PLCSIM</span>
+                  <span class="tag">FluidSIM</span>
+                  <span class="tag">GRAFCET / LADDER</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="automation">
+              <div class="visual-stage">
+                <img src="assets/img_auto_fluidsim_plcsim.png" alt="Co-simulation temps réel FluidSIM et Siemens PLCSIM S7-300" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p6_cap0">Co-simulation en direct FluidSIM (vérins électropneumatiques + pupitre 24 V) et Siemens PLCSIM S7-300 en mode RUN-P</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_auto_fluidsim_plcsim.png" data-cap-key="p6_cap0" data-i18n="p6_t0">FluidSIM + PLCSIM</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_auto_pneumatic_schema.png" data-cap-key="p6_cap1" data-i18n="p6_t1">Circuit Pneumatique</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_auto_grafcet_pc.png" data-cap-key="p6_cap2" data-i18n="p6_t2">GRAFCET 3 Postes</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_auto_plc_wiring.png" data-cap-key="p6_cap3" data-i18n="p6_t3">Câblage API EzOPC</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P7: BOOST CONVERTER 12V -> 48V (30W) -->
+          <article class="case-card" data-group="academic" data-category="academic energy auto">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p7_badge">Électronique de Puissance &amp; PCB · P7</span>
+                  <span class="badge badge-navy">ENSET Mohammedia</span>
+                  <span class="case-year">2025</span>
+                </div>
+                <h3 data-i18n="p7_title">Convertisseur Élévateur DC-DC Boost 12 V → 48 V (30 W) — PCB KiCad &amp; Boîtier 3D</h3>
+                <p class="case-summary" data-i18n="p7_sum">
+                  Conception de bout en bout d'un convertisseur Boost en conduction continue (CCM) alimenté par panneau solaire 50 W pour une charge 48 V / 30 W : modélisation état-espace, simulation Simulink et Proteus (NE555 vs Arduino), routage PCB KiCad et conception mécanique 3D du boîtier.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p7_b1">Étude analytique &amp; dimensionnement : rapport cyclique D = 0,75 à 5 kHz, ondulation ≤ 1 %, sélection MOSFET IRLZ44N, diode Schottky VS-10MQ100 et driver TC4420.</li>
+                  <li data-i18n="p7_b2">Validation multi-logiciels : modélisation MATLAB/Simulink (Boost + MPPT P&amp;O) et simulation Proteus/ISIS avec Arduino Uno et affichage LCD (Vout = 48,0 V, Iout = 0,63 A).</li>
+                  <li data-i18n="p7_b3">Industrialisation PCB &amp; mécanique : schéma et routage double couche sous KiCad (plan de masse continu, protections F1/RV1/TH1), rendu 3D et plan coté ISO du boîtier.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>12 → 48 V</strong><span data-i18n="p7_m1">30 W · CCM · 5 kHz</span></div>
+                  <div class="metric-box"><strong>≤ 1 %</strong><span data-i18n="p7_m2">Ondulation tension</span></div>
+                  <div class="metric-box"><strong>PCB + 3D</strong><span data-i18n="p7_m3">KiCad · Proteus · Boîtier</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">KiCad PCB 3D</span>
+                  <span class="tag">Proteus / Arduino</span>
+                  <span class="tag">MATLAB/Simulink</span>
+                  <span class="tag">Boîtier 3D &amp; Plan ISO</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="boost">
+              <div class="visual-stage">
+                <img src="assets/img_boost_pcb_3d.png" alt="Rendu 3D KiCad du PCB du convertisseur Boost 12V-48V" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p7_cap0">Rendu 3D KiCad de la carte PCB du convertisseur Boost 12 V → 48 V (inductance toroïdale, MOSFET TO-220, protections)</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_boost_pcb_3d.png" data-cap-key="p7_cap0" data-i18n="p7_t0">Rendu 3D PCB</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_boost_proteus_arduino.png" data-cap-key="p7_cap1" data-i18n="p7_t1">Proteus 48 V</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_boost_pcb_routing.png" data-cap-key="p7_cap2" data-i18n="p7_t2">Routage KiCad</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_boost_enclosure_3d.png" data-cap-key="p7_cap3" data-i18n="p7_t3">Boîtier 3D</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_boost_drawing_iso.png" data-cap-key="p7_cap4" data-i18n="p7_t4">Plan Coté ISO</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- P8: ETAP HV/MV PROTECTION -->
+          <article class="case-card" data-group="academic" data-category="academic grid">
+            <div class="case-body">
+              <div>
+                <div class="case-meta">
+                  <span class="badge" data-i18n="p8_badge">PFE DUT &amp; Stage Réseaux · P8</span>
+                  <span class="badge badge-navy">EST Essaouira / OCP</span>
+                  <span class="case-year">2024 – 2025</span>
+                </div>
+                <h3 data-i18n="p8_title">Étude de Courts-Circuits et Coordination des Protections HT/MT sous ETAP</h3>
+                <p class="case-summary" data-i18n="p8_sum">
+                  Modélisation complète d'un réseau électrique haute et moyenne tension sous ETAP afin de calculer les courants de défaut, paramétrer les relais numériques à maximum de courant et garantir la sélectivité en cascade.
+                </p>
+                <ul class="case-points">
+                  <li data-i18n="p8_b1">Modélisation d'une architecture multi-niveaux (6 jeux de barres, transformateurs de puissance, TC/TT, disjoncteurs).</li>
+                  <li data-i18n="p8_b2">Calcul des courants de court-circuit (triphasé, monophasé, biphasé) et paramétrage de 6 relais numériques.</li>
+                  <li data-i18n="p8_b3">Validation des courbes temps-courant (TCC) assurant l'isolement rapide de la zone en défaut et la continuité de service.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="case-metrics">
+                  <div class="metric-box"><strong>6</strong><span data-i18n="p8_m1">Jeux de barres HT/MT</span></div>
+                  <div class="metric-box"><strong>6 Relais</strong><span data-i18n="p8_m2">Coordonnés</span></div>
+                  <div class="metric-box"><strong>0,3 s</strong><span data-i18n="p8_m3">Marge sélectivité</span></div>
+                </div>
+                <div class="tag-row" style="margin-top:0.85rem;">
+                  <span class="tag">ETAP</span>
+                  <span class="tag">Relais numériques</span>
+                  <span class="tag">Courts-circuits</span>
+                  <span class="tag">Sélectivité</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-visual" data-gallery="etap">
+              <div class="visual-stage">
+                <img src="assets/img_etap_grid.png" alt="Schéma unifilaire du réseau HT/MT modélisé sous ETAP" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
+              </div>
+              <p class="visual-caption" data-i18n="p8_cap0">Schéma unifilaire du réseau HT/MT modélisé sous ETAP (6 niveaux de protection)</p>
+              <div class="visual-thumbs">
+                <button class="thumb-btn active" type="button" data-src="assets/img_etap_grid.png" data-cap-key="p8_cap0" data-i18n="p8_t0">Schéma ETAP</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_etap_tcc_curves.png" data-cap-key="p8_cap1" data-i18n="p8_t1">Courbes TCC</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">My Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Matrix Video Site</h3>
-                        <p class="project-description">A dynamic video streaming platform with modern UI/UX design and responsive layout.</p>
-                        <!-- Updated href to link to matrix_stream_website.html -->
-                        <a href="optimized_matrix_site.html" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Portfolio Website</h3>
-                        <p class="project-description">A modern, responsive portfolio website showcasing my skills and projects with clean design.</p>
-                        <a href="#" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" data-i18n="sk_eyebrow">Environnement Technique</div>
+            <h2 data-i18n="sk_title">Compétences &amp; Logiciels Maîtrisés</h2>
+            <p class="section-desc" data-i18n="sk_desc">
+              Outils de simulation électrique, CAO/DAO, automatisme industriel et programmation mobilisés durant mon cycle ingénieur et mes stages.
+            </p>
+          </div>
         </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 data-i18n="sk1_t">Génie Électrique &amp; Énergie</h3>
+            <div class="skill-pills">
+              <span class="skill-pill" data-i18n="sk1_1">Réseaux HT/MT/BT</span>
+              <span class="skill-pill" data-i18n="sk1_2">Coordination des protections</span>
+              <span class="skill-pill" data-i18n="sk1_3">Solaire PV &amp; Éolien</span>
+              <span class="skill-pill" data-i18n="sk1_4">Bilans de puissance</span>
+              <span class="skill-pill" data-i18n="sk1_5">Schémas unifilaires</span>
+              <span class="skill-pill" data-i18n="sk1_6">Audits énergétiques</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="sk2_t">Simulation &amp; Conception</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">ETAP</span>
+              <span class="skill-pill">PowerWorld</span>
+              <span class="skill-pill">PVsyst</span>
+              <span class="skill-pill">PV*SOL</span>
+              <span class="skill-pill">HOMER Pro</span>
+              <span class="skill-pill">Caneco BT</span>
+              <span class="skill-pill">AutoCAD</span>
+              <span class="skill-pill">DIALux</span>
+              <span class="skill-pill">MATLAB/Simulink</span>
+              <span class="skill-pill">PSIM</span>
+              <span class="skill-pill">Blender</span>
+              <span class="skill-pill">Proteus</span>
+              <span class="skill-pill">KiCad</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="sk3_t">Automatisme &amp; Robotique</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Siemens TIA Portal</span>
+              <span class="skill-pill">SIMATIC STEP 7</span>
+              <span class="skill-pill">PLCSIM</span>
+              <span class="skill-pill">ABB RobotStudio</span>
+              <span class="skill-pill">RAPID</span>
+              <span class="skill-pill">FluidSIM</span>
+              <span class="skill-pill">GRAFCET</span>
+              <span class="skill-pill" data-i18n="sk3_pid">Régulation PID</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="sk4_t">Programmation &amp; Outils</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C / C++</span>
+              <span class="skill-pill">Arduino</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">LaTeX</span>
+              <span class="skill-pill">Microsoft Word</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="sk5_t">Normes, Sécurité &amp; Gestion</h3>
+            <div class="skill-pills">
+              <span class="skill-pill" data-i18n="sk5_1">Notions NF C 15-100</span>
+              <span class="skill-pill" data-i18n="sk5_2">Sécurité électrique &amp; HSE</span>
+              <span class="skill-pill" data-i18n="sk5_3">Consignation LOTO</span>
+              <span class="skill-pill" data-i18n="sk5_4">Analyse technico-économique</span>
+              <span class="skill-pill" data-i18n="sk5_5">Documentation technique</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="sk6_t">Langues &amp; Mobilité</h3>
+            <div class="skill-pills">
+              <span class="skill-pill" data-i18n="sk6_1">Arabe (Maternel)</span>
+              <span class="skill-pill" data-i18n="sk6_2">Français (Courant B2)</span>
+              <span class="skill-pill" data-i18n="sk6_3">Anglais (Technique B2)</span>
+              <span class="skill-pill" data-i18n="meta_lic_v">Permis B</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <h3>Phone</h3>
-                    <p>0616494878</p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3>Email</h3>
-                    <p>ayoub1jabrane2004@gmail.com</p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <h3>Location</h3>
-                    <p>Morocco</p>
-                </div>
-            </div>
+    <!-- ================= JOURNEY (EXPERIENCE + EDUCATION) ================= -->
+    <section id="journey" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow" data-i18n="j_eyebrow">Parcours Académique &amp; Terrain</div>
+            <h2 data-i18n="j_title">Expériences Professionnelles &amp; Formation</h2>
+          </div>
         </div>
+
+        <div class="journey-grid">
+          <div class="timeline-col">
+            <h3 data-i18n="j_exp_h">Stages Industriels &amp; R&amp;D</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="e1_t">Stage Ingénieur PFA — Efficacité énergétique &amp; Renouvelables</div>
+                  <div class="tl-date" data-i18n="e1_d">Juin – août 2026</div>
+                </div>
+                <div class="tl-org">OCP Group — Site de Gantour</div>
+                <p data-i18n="e1_p">Audit énergétique de postes semi-fixes, conception d'une alimentation solaire autonome (Blender 3D, PVsyst, 0 % défaillance) et étude de rentabilité (18,4 %).</p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="e2_t">Stage d'Initiation — Défauts électriques &amp; Systèmes de protection</div>
+                  <div class="tl-date" data-i18n="e2_d">Juillet 2025</div>
+                </div>
+                <div class="tl-org">OCP Group — Site de Gantour</div>
+                <p data-i18n="e2_p">Étude de postes HT/MT, analyse des courts-circuits, paramétrage de relais numériques et simulation de coordination sélective sous ETAP.</p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="e3_t">Stage de Fin d'Études DUT — Systèmes photovoltaïques</div>
+                  <div class="tl-date" data-i18n="e3_d">Mai – juin 2024</div>
+                </div>
+                <div class="tl-org">Green Energy Park (IRESEN) — Benguerir</div>
+                <p data-i18n="e3_p">Étude des technologies solaires PV et CSP ; dimensionnement et simulation PVsyst d'une centrale 24,2 kWc en autoconsommation (amortissement 2 ans).</p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="e4_t">Stage d'Initiation — Électrotechnique &amp; Processus industriels</div>
+                  <div class="tl-date" data-i18n="e4_d">Août 2023</div>
+                </div>
+                <div class="tl-org">OCP Group — Site de Gantour</div>
+                <p data-i18n="e4_p">Analyse des chaînes industrielles continues, moteurs asynchrones, variateurs de vitesse et exigences HSE sur site minier.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-col">
+            <h3 data-i18n="j_edu_h">Formation</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="ed1_t">Cycle Ingénieur — Génie Électrique et Énergies Renouvelables</div>
+                  <div class="tl-date" data-i18n="ed1_d">2024 – En cours</div>
+                </div>
+                <div class="tl-org">ENSET Mohammedia — Université Hassan II</div>
+                <p data-i18n="ed1_p">Réseaux électriques, électronique de puissance, énergies renouvelables, robotique industrielle, automatismes et systèmes hybrides.</p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="ed2_t">DUT — Énergies Renouvelables</div>
+                  <div class="tl-date">2022 – 2024</div>
+                </div>
+                <div class="tl-org">EST Essaouira — Université Cadi Ayyad</div>
+                <p data-i18n="ed2_p">Énergie solaire photovoltaïque et thermique, électrotechnique, efficacité énergétique et PFE de coordination des protections sous ETAP.</p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-head">
+                  <div class="tl-title" data-i18n="ed3_t">Baccalauréat Sciences Physiques</div>
+                  <div class="tl-date">2021 – 2022</div>
+                </div>
+                <div class="tl-org">Lycée Qualifiant — Benguerir</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 Ayoub Jabrane. All rights reserved.</p>
-            <div class="footer-social">
-                <a href="https://www.facebook.com/aoub.sp/" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/ronaldi_jibrano/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.youtube.com/channel/UCC9RbykswHDvAIqX1PeMZHQ" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="https://twitter.com/AyoubJabrane5" target="_blank"><i class="fab fa-twitter"></i></a>
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow" style="color:#5eead4;" data-i18n="ct_eyebrow">Stage PFE · Février 2027</div>
+            <h2 data-i18n="ct_title">Discutons de vos projets d'ingénierie</h2>
+            <p data-i18n="ct_desc">
+              Je recherche un stage de fin d'études (4 à 6 mois dès février 2027) en génie électrique, bureaux d'études HT/MT/BT, énergies renouvelables, électronique de puissance ou automatismes industriels. Mobile au Maroc et à l'international.
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <span>Email</span>
+                <strong id="emailText">ayoubjabrane05@gmail.com</strong>
+              </div>
+              <button class="copy-btn" id="copyEmailBtn" type="button" data-i18n="btn_copy">Copier</button>
             </div>
+
+            <div class="contact-item">
+              <div>
+                <span data-i18n="ct_tel">Téléphone</span>
+                <strong>+212 616 49 48 78</strong>
+              </div>
+              <a class="copy-btn" href="tel:+212616494878" data-i18n="btn_call">Appeler</a>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/ayoub-jabrane</strong>
+              </div>
+              <a class="copy-btn" href="https://www.linkedin.com/in/ayoub-jabrane-070ab4355" target="_blank" rel="noopener" data-i18n="btn_open">Ouvrir</a>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+  </main>
 
-        // Header background change on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-            }
-        });
+  <footer>
+    <div class="container">
+      © 2026 Ayoub Jabrane — <span data-i18n="footer_txt">Portfolio d'Ingénierie Électrique &amp; Énergies Renouvelables · ENSET Mohammedia</span>
+    </div>
+  </footer>
 
-        // Mobile menu toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
-        
-        mobileMenu.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Aperçu</span>
+        <button class="lightbox-close" id="lightboxClose" type="button">✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
 
-        // Close mobile menu when a link is clicked (optional, but good for UX)
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                }
-            });
-        });
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
