@@ -141,22 +141,22 @@ const TRANSLATIONS = {
     p3_t3: "EMS Petri P0–P5",
     p3_t4: "Plan 4 Quadrants",
 
-    // P4 - Wind PMSG (TP 1 & TP 2 only — no AI/ANN)
+    // P4 - Wind PMSG Project
     p4_badge: "Conversion Éolienne PMSG · P4",
     p4_title: "Chaîne Éolienne PMSG : Modélisation Aérodynamique et Commande Vectorielle FOC",
-    p4_sum: "Modélisation et simulation sous MATLAB et Simulink d'une chaîne de conversion éolienne à génératrice synchrone à aimants permanents PMSG (TP 1 et TP 2) : caractérisation aérodynamique de la turbine, modèle dq de la génératrice, onduleur MLI filtré et commande vectorielle FOC-PI.",
-    p4_b1: "TP 1 — Modélisation aérodynamique : tracé des courbes du coefficient de puissance Cp selon la vitesse spécifique et l'angle de calage, limite de Betz et lieu des points de puissance maximale.",
-    p4_b2: "TP 2 — Génératrice PMSG et conversion : modélisation dans le repère dq, couplage à un onduleur MLI avec filtre LC et analyse des formes d'onde triphasées.",
+    p4_sum: "Modélisation et simulation sous MATLAB et Simulink d'une chaîne de conversion éolienne à génératrice synchrone à aimants permanents PMSG : caractérisation aérodynamique de la turbine, modèle dq de la génératrice, onduleur MLI filtré et commande vectorielle FOC-PI.",
+    p4_b1: "Modélisation aérodynamique : tracé des courbes du coefficient de puissance Cp selon la vitesse spécifique et l'angle de calage, limite de Betz et lieu des points de puissance maximale.",
+    p4_b2: "Génératrice PMSG et conversion : modélisation dans le repère dq, couplage à un onduleur MLI avec filtre LC et analyse des formes d'onde triphasées.",
     p4_b3: "Commande vectorielle FOC-PI : régulation de la vitesse et du couple électromagnétique avec découplage des courants directs et en quadrature sous variations de charge.",
-    p4_mv1: "TP 1",
+    p4_mv1: "Turbine",
     p4_m1: "Aérodynamique et Cp",
-    p4_mv2: "TP 2",
-    p4_m2: "PMSG dq et MLI",
+    p4_mv2: "PMSG dq",
+    p4_m2: "Onduleur MLI filtré",
     p4_m3: "Commande vectorielle",
-    p4_cap0: "Validation TP 2 : tension MLI, courants statoriques triphasés, vitesse de rotation, couple électromagnétique et découplage dq",
-    p4_cap1: "Validation TP 1 : caractéristiques aérodynamiques de la turbine éolienne (courbes Cp et lieu des points de puissance maximale)",
-    p4_t0: "TP 2 · PMSG et MLI",
-    p4_t1: "TP 1 · Courbes Cp et PMP",
+    p4_cap0: "Validation PMSG et onduleur MLI : tension MLI, courants statoriques triphasés, vitesse de rotation, couple électromagnétique et découplage dq",
+    p4_cap1: "Caractéristiques aérodynamiques de la turbine éolienne : courbes Cp et lieu des points de puissance maximale",
+    p4_t0: "PMSG et MLI",
+    p4_t1: "Courbes Cp et PMP",
 
     // P5 - ABB Robotics
     p5_badge: "Robotique Industrielle · P5",
@@ -433,22 +433,22 @@ const TRANSLATIONS = {
     p3_t3: "Petri EMS P0–P5",
     p3_t4: "4-Quadrant Plane",
 
-    // P4 - Wind PMSG (Labs 1 & 2 only — no AI/ANN)
+    // P4 - Wind PMSG Project
     p4_badge: "PMSG Wind Conversion · P4",
     p4_title: "PMSG Wind Energy Conversion Chain: Aerodynamic Modeling and FOC Vector Control",
-    p4_sum: "Modeling and simulation in MATLAB and Simulink of a Permanent Magnet Synchronous Generator PMSG wind energy conversion chain (Labs 1 and 2): wind turbine aerodynamic characterization, dq-frame generator model, LC-filtered PWM inverter, and FOC-PI vector control.",
-    p4_b1: "Lab 1 — Aerodynamic modeling: power coefficient Cp curves across tip-speed ratios and pitch angles, Betz limit analysis, and maximum power locus mapping.",
-    p4_b2: "Lab 2 — PMSG generator and conversion: dq-frame synchronous generator modeling, LC-filtered PWM inverter coupling, and three-phase waveform analysis.",
+    p4_sum: "Modeling and simulation in MATLAB and Simulink of a Permanent Magnet Synchronous Generator PMSG wind energy conversion chain: wind turbine aerodynamic characterization, dq-frame generator model, LC-filtered PWM inverter, and FOC-PI vector control.",
+    p4_b1: "Aerodynamic modeling: power coefficient Cp curves across tip-speed ratios and pitch angles, Betz limit analysis, and maximum power locus mapping.",
+    p4_b2: "PMSG generator and conversion: dq-frame synchronous generator modeling, LC-filtered PWM inverter coupling, and three-phase waveform analysis.",
     p4_b3: "FOC-PI vector control: speed and electromagnetic torque regulation with decoupled direct and quadrature stator currents under dynamic load profiles.",
-    p4_mv1: "Lab 1",
+    p4_mv1: "Turbine",
     p4_m1: "Aerodynamics & Cp",
-    p4_mv2: "Lab 2",
-    p4_m2: "dq PMSG & PWM",
+    p4_mv2: "dq PMSG",
+    p4_m2: "Filtered PWM Inverter",
     p4_m3: "Vector control",
-    p4_cap0: "Lab 2 validation: PWM voltage, three-phase stator currents, rotational speed, electromagnetic torque, and dq decoupling",
-    p4_cap1: "Lab 1 validation: wind turbine aerodynamic curves (Cp power coefficient and maximum power locus)",
-    p4_t0: "Lab 2 · PMSG & PWM",
-    p4_t1: "Lab 1 · Cp & MPP Curves",
+    p4_cap0: "PMSG and PWM inverter validation: PWM voltage, three-phase stator currents, rotational speed, electromagnetic torque, and dq decoupling",
+    p4_cap1: "Wind turbine aerodynamic characteristics: Cp power coefficient curves and maximum power locus",
+    p4_t0: "PMSG & PWM",
+    p4_t1: "Cp & MPP Curves",
 
     // P5 - ABB Robotics
     p5_badge: "Industrial Robotics · P5",
@@ -616,7 +616,7 @@ function applyLanguage(lang) {
   // Update CV download link according to language
   const cvBtn = document.getElementById("cvDownloadBtn");
   if (cvBtn) {
-    cvBtn.href = lang === "fr" ? "assets/CV_Ayoub_Jabrane_FR.pdf?v=3" : "assets/CV_Ayoub_Jabrane_EN.pdf?v=3";
+    cvBtn.href = lang === "fr" ? "assets/CV_Ayoub_Jabrane_FR.pdf?v=4" : "assets/CV_Ayoub_Jabrane_EN.pdf?v=4";
   }
 
   document.getElementById("langFR").classList.toggle("active-lang", lang === "fr");

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -59,7 +59,7 @@
 
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Explorer mes 10 études de cas</a>
-            <a id="cvDownloadBtn" href="assets/CV_Ayoub_Jabrane_FR.pdf?v=3" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="cta_cv">Télécharger mon CV (PDF)</a>
+            <a id="cvDownloadBtn" href="assets/CV_Ayoub_Jabrane_FR.pdf?v=4" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="cta_cv">Télécharger mon CV (PDF)</a>
             <a href="#contact" class="btn btn-outline" data-i18n="cta_contact">Me contacter</a>
           </div>
 
@@ -378,7 +378,7 @@
             </div>
           </article>
 
-          <!-- P4: WIND ENERGY PMSG (TP 1 & TP 2 ONLY — NO AI/ANN) -->
+          <!-- P4: WIND ENERGY PMSG PROJECT -->
           <article class="case-card" data-group="academic" data-category="academic energy grid">
             <div class="case-body">
               <div>
@@ -389,18 +389,18 @@
                 </div>
                 <h3 data-i18n="p4_title">Chaîne Éolienne PMSG : Modélisation Aérodynamique et Commande Vectorielle FOC</h3>
                 <p class="case-summary" data-i18n="p4_sum">
-                  Modélisation et simulation sous MATLAB et Simulink d'une chaîne de conversion éolienne à génératrice synchrone à aimants permanents PMSG (TP 1 et TP 2) : caractérisation aérodynamique de la turbine, modèle dq de la génératrice, onduleur MLI filtré et commande vectorielle FOC-PI.
+                  Modélisation et simulation sous MATLAB et Simulink d'une chaîne de conversion éolienne à génératrice synchrone à aimants permanents PMSG : caractérisation aérodynamique de la turbine, modèle dq de la génératrice, onduleur MLI filtré et commande vectorielle FOC-PI.
                 </p>
                 <ul class="case-points">
-                  <li data-i18n="p4_b1">TP 1 — Modélisation aérodynamique : tracé des courbes du coefficient de puissance Cp selon la vitesse spécifique et l'angle de calage, limite de Betz et lieu des points de puissance maximale.</li>
-                  <li data-i18n="p4_b2">TP 2 — Génératrice PMSG et conversion : modélisation dans le repère dq, couplage à un onduleur MLI avec filtre LC et analyse des formes d'onde triphasées.</li>
+                  <li data-i18n="p4_b1">Modélisation aérodynamique : tracé des courbes du coefficient de puissance Cp selon la vitesse spécifique et l'angle de calage, limite de Betz et lieu des points de puissance maximale.</li>
+                  <li data-i18n="p4_b2">Génératrice PMSG et conversion : modélisation dans le repère dq, couplage à un onduleur MLI avec filtre LC et analyse des formes d'onde triphasées.</li>
                   <li data-i18n="p4_b3">Commande vectorielle FOC-PI : régulation de la vitesse et du couple électromagnétique avec découplage des courants directs et en quadrature sous variations de charge.</li>
                 </ul>
               </div>
               <div>
                 <div class="case-metrics">
-                  <div class="metric-box"><strong data-i18n="p4_mv1">TP 1</strong><span data-i18n="p4_m1">Aérodynamique et Cp</span></div>
-                  <div class="metric-box"><strong data-i18n="p4_mv2">TP 2</strong><span data-i18n="p4_m2">PMSG dq et MLI</span></div>
+                  <div class="metric-box"><strong data-i18n="p4_mv1">Turbine</strong><span data-i18n="p4_m1">Aérodynamique et Cp</span></div>
+                  <div class="metric-box"><strong data-i18n="p4_mv2">PMSG dq</strong><span data-i18n="p4_m2">Onduleur MLI filtré</span></div>
                   <div class="metric-box"><strong>FOC-PI</strong><span data-i18n="p4_m3">Commande vectorielle</span></div>
                 </div>
                 <div class="tag-row" style="margin-top:0.85rem;">
@@ -413,13 +413,13 @@
             </div>
             <div class="case-visual" data-gallery="wind_pmsg">
               <div class="visual-stage">
-                <img src="assets/img_wind_pmsg_validation.png" alt="Validation TP 2 de la chaîne éolienne PMSG et onduleur MLI" />
+                <img src="assets/img_wind_pmsg_validation.png" alt="Validation de la chaîne éolienne PMSG et de l'onduleur MLI" />
                 <span class="zoom-hint" data-i18n="zoom_hint">Cliquer pour agrandir</span>
               </div>
-              <p class="visual-caption" data-i18n="p4_cap0">Validation TP 2 : tension MLI, courants statoriques triphasés, vitesse de rotation, couple électromagnétique et découplage dq</p>
+              <p class="visual-caption" data-i18n="p4_cap0">Validation PMSG et onduleur MLI : tension MLI, courants statoriques triphasés, vitesse de rotation, couple électromagnétique et découplage dq</p>
               <div class="visual-thumbs">
-                <button class="thumb-btn active" type="button" data-src="assets/img_wind_pmsg_validation.png" data-cap-key="p4_cap0" data-i18n="p4_t0">TP 2 · PMSG et MLI</button>
-                <button class="thumb-btn" type="button" data-src="assets/img_wind_turbine_cp_pm.png" data-cap-key="p4_cap1" data-i18n="p4_t1">TP 1 · Courbes Cp et PMP</button>
+                <button class="thumb-btn active" type="button" data-src="assets/img_wind_pmsg_validation.png" data-cap-key="p4_cap0" data-i18n="p4_t0">PMSG et MLI</button>
+                <button class="thumb-btn" type="button" data-src="assets/img_wind_turbine_cp_pm.png" data-cap-key="p4_cap1" data-i18n="p4_t1">Courbes Cp et PMP</button>
               </div>
             </div>
           </article>
@@ -862,6 +862,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
